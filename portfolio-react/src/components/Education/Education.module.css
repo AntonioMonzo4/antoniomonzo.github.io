@@ -1,0 +1,85 @@
+.education {
+  background: var(--bg);
+  border-bottom: var(--border);
+}
+
+.timeline {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.item {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.dot {
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--black);
+  flex-shrink: 0;
+}
+
+.item:not(:last-child) .line::after {
+  content: '';
+  width: 4px;
+  flex: 1;
+  background: var(--black);
+  min-height: 30px;
+}
+
+.content {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  flex: 1;
+  border-bottom: 2px dashed rgba(0, 0, 0, 0.15);
+  margin-bottom: 0;
+}
+
+.item:last-child .content {
+  border-bottom: none;
+}
+
+.date {
+  flex-shrink: 0;
+  width: 120px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: var(--pink);
+}
+
+.info {
+  flex: 1;
+}
+
+.title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 0.15rem;
+}
+
+.place {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .date {
+    width: auto;
+  }
+}

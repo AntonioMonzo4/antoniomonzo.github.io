@@ -1,0 +1,33 @@
+.wrapper {
+  background: var(--black);
+  overflow: hidden;
+  padding: 0.8rem 0;
+  border-top: var(--border);
+  border-bottom: var(--border);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.5rem;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.dot {
+  color: var(--pink);
+  font-size: 0.7rem;
+}
+
+.track:hover {
+  animation-play-state: paused;
+}

@@ -1,0 +1,74 @@
+.contact {
+  background: var(--white);
+  border-bottom: var(--border);
+}
+
+.banner {
+  background: var(--black);
+  color: var(--white);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 3rem;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  color: var(--yellow);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  opacity: 0.7;
+  margin-bottom: 2rem;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.email {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--black);
+  border: 3px solid var(--white);
+  box-shadow: 5px 5px 0 var(--pink);
+  padding: 0.8rem 2rem;
+  font-weight: 800;
+  font-size: 1.1rem;
+  transition: var(--transition);
+}
+
+.email:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--pink);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.social {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid var(--white);
+  padding: 0.5rem 1.2rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.social:hover {
+  background: var(--white);
+  color: var(--black);
+  transform: translateY(-3px);
+}

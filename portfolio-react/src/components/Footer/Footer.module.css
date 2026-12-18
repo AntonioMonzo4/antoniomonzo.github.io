@@ -1,0 +1,21 @@
+.footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.text {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.text strong {
+  color: var(--yellow);
+}
+
+.copy {
+  font-size: 0.85rem;
+  opacity: 0.5;
+}

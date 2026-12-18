@@ -21,42 +21,37 @@
   justify-content: center;
 }
 
+/* Solo la palabra activa es visible; el resto está oculta a la vez,
+   de forma que nunca se solapan varias palabras. */
 .word {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) scale(0.9);
   opacity: 0;
+  filter: blur(8px);
   white-space: nowrap;
   font-weight: 800;
   font-family: 'JetBrains Mono', monospace;
   color: var(--pink);
   -webkit-text-stroke: 1px var(--black);
-  animation: morphWordRotate 10s ease-in-out infinite;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    filter 0.35s ease;
+  pointer-events: none;
 }
 
-@keyframes morphWordRotate {
-  0% {
-    opacity: 0;
-    filter: blur(12px);
-    transform: translate(-50%, -50%) scale(0.85);
-  }
-  5% {
-    opacity: 0.6;
-    filter: blur(6px);
-  }
-  15%, 35% {
-    opacity: 1;
-    filter: blur(0);
-    transform: translate(-50%, -50%) scale(1);
-  }
-  45% {
-    opacity: 0.6;
-    filter: blur(6px);
-  }
-  50%, 100% {
-    opacity: 0;
-    filter: blur(12px);
-    transform: translate(-50%, -50%) scale(1.15);
+.word.active {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    transition: none;
+    filter: none;
+    transform: translate(-50%, -50%);
   }
 }

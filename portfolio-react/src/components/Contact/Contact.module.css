@@ -8,28 +8,38 @@
   color: var(--white);
   border: var(--border);
   box-shadow: var(--shadow);
-  padding: 3rem;
-  text-align: center;
+  padding: clamp(1.6rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: start;
+}
+
+.intro {
+  text-align: left;
 }
 
 .title {
   font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 800;
   text-transform: uppercase;
-  margin-bottom: 0.5rem;
+  line-height: 1;
+  margin-bottom: 0.7rem;
   color: var(--yellow);
 }
 
 .subtitle {
-  font-size: 1.1rem;
-  opacity: 0.7;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  opacity: 0.72;
   margin-bottom: 2rem;
+  max-width: 460px;
 }
 
 .actions {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 1.5rem;
 }
 
@@ -41,11 +51,13 @@
   box-shadow: 5px 5px 0 var(--pink);
   padding: 0.8rem 2rem;
   font-weight: 800;
-  font-size: 1.1rem;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  word-break: break-all;
   transition: var(--transition);
 }
 
-.email:hover {
+.email:hover,
+.email:focus-visible {
   transform: translate(-3px, -3px);
   box-shadow: 8px 8px 0 var(--pink);
 }
@@ -53,7 +65,6 @@
 .socials {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 1rem;
 }
 
@@ -67,8 +78,161 @@
   transition: var(--transition);
 }
 
-.social:hover {
+.social:hover,
+.social:focus-visible {
   background: var(--white);
   color: var(--black);
   transform: translateY(-3px);
+}
+
+/* ---------- formulario ---------- */
+.form {
+  background: var(--white);
+  color: var(--black);
+  border: 3px solid var(--white);
+  box-shadow: 7px 7px 0 var(--pink);
+  padding: clamp(1.2rem, 3vw, 1.8rem);
+  text-align: left;
+}
+
+.formTitle {
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: var(--border);
+}
+
+.field {
+  margin-bottom: 1rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.35rem;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  background: var(--bg);
+  border: var(--border);
+  font-size: 0.95rem;
+  color: var(--black);
+  transition: var(--transition);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  background: var(--white);
+  box-shadow: 4px 4px 0 var(--black);
+  transform: translate(-2px, -2px);
+}
+
+.field input[aria-invalid='true'],
+.field textarea[aria-invalid='true'] {
+  border-color: var(--red);
+  background: #fff0f0;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.error {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #c00000;
+  line-height: 1.5;
+}
+
+.formError {
+  margin-bottom: 1rem;
+  padding: 0.7rem 0.9rem;
+  background: #fff0f0;
+  border: 3px solid var(--red);
+  font-size: 0.87rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.formError a {
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.submit {
+  width: 100%;
+  padding: 0.9rem 1.5rem;
+  background: var(--pink);
+  color: var(--black);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  font-weight: 800;
+  font-size: 1rem;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+
+.submit:hover:not(:disabled) {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.hint {
+  margin-top: 0.9rem;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: #666;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .banner {
+    grid-template-columns: 1fr;
+  }
+
+  .intro {
+    text-align: center;
+  }
+
+  .subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .actions {
+    align-items: center;
+  }
+
+  .socials {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .socials {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .social {
+    text-align: center;
+  }
 }

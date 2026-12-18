@@ -9,7 +9,14 @@ function About() {
 
         <div className={styles.grid}>
           <div className={styles.imageBox}>
-            <img src="/img/perfil2.jpg" alt="Antonio Monzó" />
+            <img
+              src="/img/perfil2.jpg"
+              alt="Antonio Monzó, desarrollador Full-Stack, en blanco y negro"
+              width="1536"
+              height="1536"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
 
           <div className={styles.content}>

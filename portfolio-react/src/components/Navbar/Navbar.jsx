@@ -17,21 +17,45 @@ function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Cierra el menú con Escape y devuelve el foco al botón
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKey = (event) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, [isOpen]);
+
+  // Bloquea el scroll del fondo con el menú móvil abierto
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
 
   const handleLinkClick = () => setIsOpen(false);
 
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
       <div className="container">
-        <nav className={styles.nav}>
+        <nav className={styles.nav} aria-label="Navegación principal">
           <a href="#hero" className={styles.logo}>
             Antonio<span className={styles.logoDot}> Monzó</span>
           </a>
 
-          <div className={`${styles.links} ${isOpen ? styles.open : ''}`}>
+          <div
+            id="primary-menu"
+            className={`${styles.links} ${isOpen ? styles.open : ''}`}
+          >
             {links.map(link => (
               <a
                 key={link.href}
@@ -45,9 +69,12 @@ function Navbar() {
           </div>
 
           <button
+            type="button"
             className={styles.hamburger}
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Menú"
+            aria-expanded={isOpen}
+            aria-controls="primary-menu"
+            aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
           >
             {isOpen ? '✕' : '☰'}
           </button>

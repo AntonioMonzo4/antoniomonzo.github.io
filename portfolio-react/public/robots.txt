@@ -1,0 +1,13 @@
+# robots.txt — Portfolio Antonio Monzó
+# Permite el rastreo completo del sitio.
+
+User-agent: *
+Allow: /
+
+# Recursos que sí deben poder rastrearse
+Allow: /img/
+Allow: /favicon.svg
+Allow: /CV_Antonio_Monzo_Ansuategui.pdf
+
+# Archivo del mapa del sitio
+Sitemap: https://antoniomonzo.is-a.dev/sitemap.xml

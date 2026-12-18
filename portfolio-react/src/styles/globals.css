@@ -90,6 +90,55 @@ section {
   padding: 5rem 0;
 }
 
+/* Los anclajes no deben quedar tapados por la navbar fija */
+section[id],
+main[id] {
+  scroll-margin-top: 90px;
+}
+
+/* Accesibilidad: enlace de salto al contenido */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.8rem 1.4rem;
+  background: var(--pink);
+  color: var(--black);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Foco visible coherente en todo el sitio */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Accesibilidad: respeta la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Animaciones globales */
 @keyframes marquee {
   0% { transform: translateX(0); }
@@ -113,15 +162,4 @@ section {
   50% { background: var(--blue); }
   75% { background: var(--green); }
   100% { background: var(--yellow); }
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
 }

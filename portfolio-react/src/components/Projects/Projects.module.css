@@ -3,115 +3,174 @@
   border-bottom: var(--border);
 }
 
-.list {
+/* ---------- rejilla de tarjetas ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
-}
-
-.row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
+  padding: 1.6rem;
+  background: var(--bg);
   border: var(--border);
   box-shadow: var(--shadow);
-  overflow: hidden;
   transition: var(--transition);
-  background: var(--bg);
+  min-height: 250px;
 }
 
-.row:hover {
+.card:hover {
   transform: translate(-4px, -4px);
   box-shadow: var(--shadow-lg);
 }
 
-.reversed {
-  direction: rtl;
-}
-
-.reversed > * {
-  direction: ltr;
-}
-
-.imageBox {
-  height: 260px;
-  overflow: hidden;
-}
-
-.imageBox img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: var(--transition);
-}
-
-.row:hover .imageBox img {
-  transform: scale(1.05);
-}
-
-.info {
+/* primera tarjeta destacada a todo el ancho */
+.featured {
+  grid-column: 1 / -1;
+  background: var(--black);
+  color: var(--white);
   padding: 2rem;
+  min-height: 0;
+}
+
+.cardTop {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
 }
 
 .number {
-  display: inline-block;
-  align-self: flex-start;
   border: 2px solid var(--black);
   padding: 0.15rem 0.6rem;
   font-weight: 800;
   font-size: 0.85rem;
-  margin-bottom: 0.8rem;
+  color: var(--black);
+}
+
+.featured .number {
+  border-color: var(--white);
+}
+
+.arrow {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  transition: var(--transition);
+}
+
+.card:hover .arrow {
+  transform: translate(4px, -4px);
 }
 
 .title {
-  font-size: 1.5rem;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
   font-weight: 800;
   text-transform: uppercase;
-  margin-bottom: 0.6rem;
+  line-height: 1.05;
+  margin-bottom: 0.7rem;
+}
+
+.featured .title {
+  font-size: clamp(1.8rem, 4vw, 3rem);
 }
 
 .description {
   font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 1rem;
+  line-height: 1.65;
   color: #444;
+  margin-bottom: 1.4rem;
+}
+
+.featured .description {
+  max-width: 640px;
+  color: rgba(244, 241, 234, 0.78);
+}
+
+.cardFoot {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .tech {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-bottom: 1.2rem;
 }
 
 .tag {
   background: var(--black);
   color: var(--white);
   padding: 0.2rem 0.7rem;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
+}
+
+.featured .tag {
+  background: var(--white);
+  color: var(--black);
 }
 
 .link {
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   border-bottom: 3px solid var(--black);
-  align-self: flex-start;
   padding-bottom: 2px;
+  white-space: nowrap;
   transition: var(--transition);
 }
 
-.row:hover .link {
+.featured .link {
+  border-bottom-color: var(--pink);
+  color: var(--pink);
+}
+
+.card:hover .link {
   color: var(--pink);
   border-bottom-color: var(--pink);
 }
 
+/* ---------- aviso de proyectos privados ---------- */
+.notice {
+  margin-top: 2.5rem;
+  padding: 1.2rem 1.4rem;
+  background: var(--bg);
+  border: var(--border);
+  border-left: 8px solid var(--pink);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #333;
+}
+
+.notice strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.98rem;
+  text-transform: uppercase;
+}
+
+.notice a {
+  font-weight: 800;
+  color: var(--black);
+  border-bottom: 3px solid var(--pink);
+  transition: var(--transition);
+}
+
+.notice a:hover {
+  color: var(--pink);
+}
+
+/* ---------- botón GitHub ---------- */
 .more {
   text-align: center;
-  margin-top: 2.5rem;
+  margin-top: 2rem;
 }
 
 .moreBtn {
@@ -130,14 +189,17 @@
   box-shadow: var(--shadow-lg);
 }
 
+/* ---------- responsive ---------- */
 @media (max-width: 768px) {
-  .row,
-  .reversed {
+  .grid {
     grid-template-columns: 1fr;
-    direction: ltr;
   }
 
-  .imageBox {
-    height: 200px;
+  .card {
+    min-height: 0;
+  }
+
+  .featured {
+    grid-column: auto;
   }
 }

@@ -1,54 +1,116 @@
 .hero {
+  position: relative;
   min-height: 100vh;
   display: flex;
-  align-items: center;
-  padding-top: 80px;
+  flex-direction: column;
+  padding-top: 100px;
   background: var(--bg);
   border-bottom: var(--border);
+  overflow: hidden;
 }
 
-.content {
+/* rejilla de puntos de fondo */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--black) 1.4px, transparent 1.4px);
+  background-size: 26px 26px;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.deco {
+  position: absolute;
+  top: 16%;
+  right: 5%;
+  width: 240px;
+  height: 240px;
+  border: 4px solid var(--black);
+  transform: rotate(14deg);
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  flex: 1;
   display: flex;
+  flex-direction: column;
+}
+
+/* ---------- layout asimétrico ---------- */
+.layout {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 3rem;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding: 2.5rem 0;
 }
 
 .text {
-  flex: 1;
+  min-width: 0;
 }
 
-.greeting {
-  display: inline-block;
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.6rem;
+}
+
+.eyebrowTag {
   background: var(--yellow);
   border: var(--border);
   box-shadow: var(--shadow-sm);
   padding: 0.3rem 1rem;
   font-weight: 800;
-  font-size: 1rem;
-  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
   transform: rotate(-2deg);
 }
 
-.name {
-  font-size: clamp(3rem, 8vw, 5.5rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 0.95;
-  margin-bottom: 1rem;
+.eyebrowLine {
+  flex: 1;
+  height: 3px;
+  background: var(--black);
+  max-width: 160px;
 }
 
-.highlight {
+.name {
+  font-size: clamp(3.4rem, 8.5vw, 7rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.6rem;
+}
+
+.line {
+  display: block;
+}
+
+/* segunda línea desplazada: rompe la simetría */
+.lineAccent {
+  margin-left: clamp(1rem, 6vw, 5rem);
   color: var(--pink);
-  text-shadow: 4px 4px 0 var(--black);
   -webkit-text-stroke: 2px var(--black);
+  text-shadow: 6px 6px 0 var(--black);
 }
 
 .morphBox {
-  margin-bottom: 2rem;
-  min-height: 4.5rem;
   display: flex;
+  min-height: 4rem;
   align-items: center;
+  margin-bottom: 1.4rem;
+}
+
+.lead {
+  max-width: 540px;
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+  line-height: 1.7;
+  color: #333;
+  margin-bottom: 2rem;
 }
 
 .buttons {
@@ -57,68 +119,176 @@
   flex-wrap: wrap;
 }
 
-.btnPrimary {
-  display: inline-block;
-  padding: 0.9rem 2rem;
-  background: var(--pink);
-  color: var(--black);
-  border: var(--border);
-  box-shadow: var(--shadow);
-  font-weight: 800;
-  font-size: 1rem;
-  transition: var(--transition);
-}
-
-.btnPrimary:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: var(--shadow-lg);
-}
-
+.btnPrimary,
 .btnSecondary {
   display: inline-block;
   padding: 0.9rem 2rem;
-  background: var(--white);
-  color: var(--black);
   border: var(--border);
   box-shadow: var(--shadow);
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.95rem;
+  text-transform: uppercase;
   transition: var(--transition);
+}
+
+.btnPrimary {
+  background: var(--pink);
+  color: var(--black);
+}
+
+.btnSecondary {
+  background: var(--white);
+  color: var(--black);
+}
+
+.btnPrimary:hover,
+.btnSecondary:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-lg);
 }
 
 .btnSecondary:hover {
   background: var(--yellow);
-  transform: translate(-3px, -3px);
-  box-shadow: var(--shadow-lg);
+}
+
+/* ---------- visual ---------- */
+.visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
 }
 
 .imageBox {
-  width: 280px;
-  height: 280px;
+  width: min(100%, 330px);
+  aspect-ratio: 4 / 5;
   border: 4px solid var(--black);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 12px 12px 0 var(--black);
   overflow: hidden;
-  flex-shrink: 0;
+  background: var(--blue);
+  transform: rotate(3deg);
 }
 
 .imageBox img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 30%;
 }
 
-@media (max-width: 768px) {
-  .content {
-    flex-direction: column-reverse;
-    text-align: center;
+.sticker {
+  position: absolute;
+  background: var(--yellow);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 0.5rem 0.9rem;
+  font-weight: 800;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.stickerTop {
+  top: -14px;
+  right: 4%;
+  transform: rotate(5deg);
+}
+
+.stickerBottom {
+  bottom: -18px;
+  left: 0;
+  background: var(--green);
+  transform: rotate(-4deg);
+}
+
+/* ---------- franja de datos ---------- */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: var(--border);
+}
+
+.fact {
+  padding: 1.15rem 1.2rem;
+  border-right: var(--border);
+}
+
+.fact:last-child {
+  border-right: 0;
+}
+
+.factLabel {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.5;
+  margin-bottom: 0.3rem;
+}
+
+.factValue {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(0.82rem, 1.1vw, 0.95rem);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
   }
 
-  .buttons {
-    justify-content: center;
+  .visual {
+    order: -1;
   }
 
   .imageBox {
-    width: 220px;
-    height: 220px;
+    width: min(70%, 300px);
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fact:nth-child(2) {
+    border-right: 0;
+  }
+
+  .fact:nth-child(1),
+  .fact:nth-child(2) {
+    border-bottom: var(--border);
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-top: 90px;
+  }
+
+  .name {
+    font-size: clamp(3rem, 15vw, 4.5rem);
+  }
+
+  .lineAccent {
+    margin-left: 0.6rem;
+    text-shadow: 4px 4px 0 var(--black);
+  }
+
+  .imageBox {
+    width: min(78%, 260px);
+  }
+
+  .deco {
+    display: none;
+  }
+
+  .buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btnPrimary,
+  .btnSecondary {
+    text-align: center;
   }
 }

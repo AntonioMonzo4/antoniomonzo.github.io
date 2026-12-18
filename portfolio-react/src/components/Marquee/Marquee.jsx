@@ -10,7 +10,7 @@ function Marquee() {
   const items = [...technologies, ...technologies];
 
   return (
-    <div className={styles.wrapper}>
+    <div className={styles.wrapper} aria-hidden="true">
       <div className={styles.track}>
         {items.map((tech, index) => (
           <span key={index} className={styles.item}>

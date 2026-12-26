@@ -46,6 +46,7 @@ function About() {
                 <span className={styles.value}>+34 626 087 620</span>
               </div>
             </div>
+
           </div>
         </div>
       </div>

@@ -18,6 +18,11 @@ function Footer() {
         </div>
 
         <p className={styles.copy}>© 2026 Todos los derechos reservados</p>
+
+        <p className={styles.tagline}>
+          Impulsado por la Fuerza, las telarañas, los goles y un sueño
+          llamado One Piece
+        </p>
       </div>
     </footer>
   );

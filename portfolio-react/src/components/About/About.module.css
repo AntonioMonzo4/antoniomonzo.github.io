@@ -73,6 +73,64 @@
   text-overflow: ellipsis;
 }
 
+/* ---------- intereses (guiños) ---------- */
+.hobbies {
+  margin-top: 1.2rem;
+}
+
+.hobbiesLabel {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.5;
+  margin-bottom: 0.8rem;
+}
+
+.stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.sticker {
+  --rot: 0deg;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 0.45rem 0.9rem;
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  transform: rotate(var(--rot));
+  transition: var(--transition);
+}
+
+.sticker:hover {
+  transform: rotate(var(--rot)) translate(-3px, -3px);
+  box-shadow: var(--shadow);
+}
+
+.stickerStar {
+  --rot: -3deg;
+  background: var(--yellow);
+}
+
+.stickerSpider {
+  --rot: 2deg;
+  background: var(--red);
+}
+
+.stickerFutbol {
+  --rot: -2deg;
+  background: var(--green);
+}
+
+.stickerOnePiece {
+  --rot: 3deg;
+  background: var(--blue);
+}
+
 @media (max-width: 768px) {
   .grid {
     grid-template-columns: 1fr;

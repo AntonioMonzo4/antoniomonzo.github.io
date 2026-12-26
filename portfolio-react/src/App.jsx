@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import HomePage from './pages/HomePage';
+import EasterEggs from './components/EasterEggs/EasterEggs';
 
 const NotFound = lazy(() => import('./pages/NotFound'));
 const Privacy = lazy(() => import('./pages/Privacy'));
@@ -10,6 +11,7 @@ const Thanks = lazy(() => import('./pages/Thanks'));
 function App() {
   return (
     <Suspense fallback={null}>
+      <EasterEggs />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/privacidad" element={<Privacy />} />

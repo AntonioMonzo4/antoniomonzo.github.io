@@ -140,11 +140,6 @@ textarea:focus-visible,
 }
 
 /* Animaciones globales */
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
 @keyframes pulse-shadow {
   0%, 100% { box-shadow: 6px 6px 0 var(--black); }
   50% { box-shadow: 10px 10px 0 var(--black); }
@@ -162,4 +157,25 @@ textarea:focus-visible,
   50% { background: var(--blue); }
   75% { background: var(--green); }
   100% { background: var(--yellow); }
+}
+
+/* ---------- Easter eggs ---------- */
+
+/* Escribir "gomu": el título del hero se estira como la fruta del diablo */
+@keyframes gomu-stretch {
+  0% { transform: scale(1, 1); }
+  30% { transform: scale(1.25, 0.75); }
+  55% { transform: scale(0.85, 1.18); }
+  75% { transform: scale(1.1, 0.92); }
+  100% { transform: scale(1, 1); }
+}
+
+body.gomu-mode #hero h1 {
+  transform-origin: center;
+  animation: gomu-stretch 0.9s ease-in-out;
+}
+
+/* Konami Code: el scroll también pasa al lado Jedi */
+body.jedi-mode ::-webkit-scrollbar-thumb {
+  background: var(--green);
 }

@@ -59,7 +59,7 @@ function Hero() {
                 src="/img/perfil.jpg"
                 alt="Antonio Monzó sentado en una terraza nocturna, en blanco y negro"
                 width="899"
-                height="1599"
+                height="901"
                 fetchPriority="high"
                 decoding="async"
               />

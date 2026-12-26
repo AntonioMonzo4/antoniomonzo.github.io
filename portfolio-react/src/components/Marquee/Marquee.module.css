@@ -9,7 +9,8 @@
 .track {
   display: flex;
   width: max-content;
-  animation: marquee 30s linear infinite;
+  /* De derecha a izquierda, a ritmo pausado */
+  animation: marquee 50s linear infinite;
 }
 
 .item {
@@ -30,4 +31,16 @@
 
 .track:hover {
   animation-play-state: paused;
+}
+
+/* Los keyframes van en el módulo: si no, el nombre se renombra al compilar
+   y la animación no encuentra sus fotogramas (la barra queda estática).
+   translateX negativo = el contenido viaja de derecha a izquierda. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }

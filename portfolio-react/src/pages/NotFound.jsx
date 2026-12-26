@@ -22,8 +22,9 @@ function NotFound() {
           <span className={styles.kicker}>Error 404</span>
           <h1 className={styles.title}>Página no encontrada</h1>
           <p className={styles.subtitle}>
-            La página que buscas no existe o ha cambiado de dirección. Puedes
-            volver al inicio o explorar los proyectos directamente.
+            Este no es el portfolio que buscas: la página no existe o ha
+            cambiado de dirección. Puedes volver al inicio o explorar los
+            proyectos directamente.
           </p>
 
           <div className={styles.actions}>
